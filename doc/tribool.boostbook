@@ -139,6 +139,14 @@ else {
   // report success or failure of x
 }</programlisting>
 
+  <para> Because <code><functionname>indeterminate</functionname></code> is a function,
+  <code>auto b = indeterminate;</code> deduces a function pointer, not a
+  <code><classname>tribool</classname></code>. This pointer is non-null and
+  therefore evaluates to true in a conditional. To use automatic type
+  deduction with an indeterminate <code><classname>tribool</classname></code>,
+  construct the value explicitly: <code>auto b = tribool(indeterminate);</code>.
+  Alternatively, use <code>tribool b = indeterminate;</code>.</para>
+
   <para> All the logical operators and methods of <code><classname>tribool</classname></code> are marked
   as <code>constexpr</code> in C++11. It means that <code><classname>tribool</classname></code> can
   be used in compile time expressions:</para>
